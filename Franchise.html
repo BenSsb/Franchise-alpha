@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Franchise Supply</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f4;--surface:#fff;--ink:#14213d;--mute:#5b6577;--line:#d9dee3;--accent:#f2a900;--on-accent:#14213d;--ok:#1f7a4d;--low:#a15c00;--out:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1520;--surface:#18202e;--ink:#eef1f6;--mute:#a1abbd;--line:#2a3548;--ok:#5fd08f;--low:#f0b44c;--out:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1520;--surface:#18202e;--ink:#eef1f6;--mute:#a1abbd;--line:#2a3548;--ok:#5fd08f;--low:#f0b44c;--out:#ff8a80}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif}
+header{background:#14213d;color:#fff;padding:14px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{font-size:1.2rem;margin:0;font-weight:800;flex:1;min-width:150px}
+header select{font:inherit;border-radius:8px;border:0;padding:8px 12px;background:#fff;color:#14213d}
+.who{display:flex;align-items:center;gap:8px}
+.av{width:36px;height:36px;border-radius:50%;object-fit:cover;background:var(--accent);color:#14213d;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.btn,.ghost,.add{font:inherit;font-weight:800;border-radius:8px;padding:8px 14px;cursor:pointer;border:0;text-decoration:none;display:inline-block}
+.btn,.add{background:var(--accent);color:var(--on-accent)}
+.add:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor;font-weight:600}
+.danger{background:none;border:1px solid var(--out);color:var(--out);border-radius:8px;padding:5px 10px;font:inherit;cursor:pointer}
+nav{display:flex;padding:14px 20px 0;max-width:1100px;margin:auto}
+nav button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);padding:8px 4px;margin-right:16px;cursor:pointer}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:16px 20px 80px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.tools input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card,.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.item{display:flex;flex-direction:column;gap:8px}.item h3{margin:0;font-size:1.05rem}
+small,.mute{color:var(--mute)}.stock{font-weight:600;font-size:.9rem}.ok{color:var(--ok)}.low{color:var(--low)}.out{color:var(--out)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}
+.qty button{width:34px;height:34px;border:0;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}.qty span{min-width:28px;text-align:center}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:10;overflow:auto}
+aside h2{margin:0}aside input{width:100%}.line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.link{background:none;border:0;color:var(--mute);cursor:pointer;font:inherit;text-decoration:underline}
+.order{margin-bottom:12px}.order ul{margin:8px 0}
+.tag{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:2px 8px;font-size:.8rem;font-weight:800}
+.tag.done{background:var(--ok);color:#fff}.tag.x{background:var(--out);color:#fff}
+.empty{color:var(--mute);padding:24px 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mute);font-weight:600}
+td input[type=number]{width:84px}
+.form{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.form input{width:130px}
+.login{max-width:340px;margin:40px auto;display:flex;flex-direction:column;gap:12px;text-align:center}
+.login input{width:100%}.err{color:var(--out)}.note{background:var(--surface);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.prof{display:flex;flex-direction:column;gap:12px;max-width:380px}.prof .av{width:96px;height:96px;font-size:2rem}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:20}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<script>
+var STORES=["Downtown – Store 101","Riverside – Store 114","Airport – Store 129"];
+var CATS=["Packaging","Ingredients","Cleaning","Uniforms"];
+var SAMPLE=[["Paper cups 12 oz","Packaging","case of 1,000",240,30],["Paper cups 16 oz","Packaging","case of 1,000",18,30],["Takeaway bags","Packaging","box of 500",0,20],["Napkins","Packaging","case of 3,000",95,20],["Coffee beans 1 kg","Ingredients","bag",310,40],["Oat milk","Ingredients","case of 12",22,20],["Sugar sachets","Ingredients","box of 2,000",60,15],["Sanitizer 5 L","Cleaning","jug",8,10],["Gloves (M)","Cleaning","box of 100",120,25],["Staff apron","Uniforms","each",35,10]];
+var S={stock:[],orders:[]},P={name:"Admin",photo:"",pwHash:null};
+var db=null,local=false,authed=false,H0="",view=location.hash==="#admin"?"admin":"shop";
+var tab="stock",stab="catalog",q="",cat="All",cart={},qty={},msg="",store=STORES[0],note="",cartOpen=false;
+var date=(function(){var d=new Date();d.setDate(d.getDate()+2);return d.toISOString().slice(0,10)})();
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2800)}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("fs:"+s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+function lsave(){try{localStorage.setItem("fs",JSON.stringify({s:S,p:P}))}catch(e){}}
+function item(id){return S.stock.find(function(x){return x.id===id})}
+function reserved(id){var n=0;S.orders.forEach(function(o){if(o.status==="pending")o.lines.forEach(function(l){if(l.id===id)n+=l.n})});return n}
+function avail(i){return Math.max(0,(i.qty||0)-reserved(i.id))}
+function stat(i){var a=avail(i);return a<=0?["Out of stock","out"]:a<=(i.low||0)?["Low – "+a+" left","low"]:["In stock","ok"]}
+function cats(){var c=["All"];CATS.concat(S.stock.map(function(i){return i.cat})).forEach(function(x){if(c.indexOf(x)<0)c.push(x)});return c}
+/* data layer: shared db when available, otherwise this browser only */
+async function putStock(o){var id=o.id||("s"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),d={name:o.name,cat:o.cat,unit:o.unit,qty:o.qty,low:o.low};
+ if(db){await db.doc("stock/"+id).set(d)}else{d.id=id;var i=S.stock.findIndex(function(x){return x.id===id});if(i<0)S.stock.push(d);else S.stock[i]=d;lsave();render()}}
+async function delStock(id){if(db){await db.doc("stock/"+id).delete()}else{S.stock=S.stock.filter(function(x){return x.id!==id});lsave();render()}}
+async function addOrder(o){if(db){await db.collection("orders").add(o)}else{o.id="o"+Date.now();S.orders.push(o);lsave();render()}}
+async function setOrder(id,p){if(db){await db.doc("orders/"+id).update(p)}else{Object.assign(S.orders.find(function(x){return x.id===id}),p);lsave();render()}}
+async function saveProfile(){if(db){await db.doc("admin/profile").set({name:P.name,photo:P.photo,pwHash:P.pwHash})}else lsave()}
+async function guard(fn,fail){try{await fn()}catch(e){toast(fail||"Couldn’t save. Check that you’re signed in with edit access.")}}
+/* views */
+function av(){return P.photo?'<img class="av" src="'+esc(P.photo)+'" alt="">':'<span class="av">'+esc((P.name||"A").charAt(0).toUpperCase())+'</span>'}
+function tb(a,id,label,cur){return'<button role="tab" aria-selected="'+(cur===id)+'" data-a="'+a+'" data-id="'+id+'">'+label+'</button>'}
+function hdr(){
+ if(view==="admin")return'<header><h1>Supply admin</h1>'+(authed?'<span class="who">'+av()+'<b>'+esc(P.name)+'</b></span><button class="ghost" data-a="logout">Log out</button>':'')+'<a class="ghost" href="#shop">Ordering site</a></header>';
+ var n=0;for(var k in cart)n+=cart[k];
+ return'<header><h1>Franchise Supply Orders</h1><label>Store <select id="store">'+STORES.map(function(s){return'<option'+(s===store?" selected":"")+'>'+esc(s)+'</option>'}).join("")+'</select></label><button class="btn" data-a="cart">Cart ('+n+')</button><a class="ghost" href="#admin">Admin</a></header>'}
+function shop(){
+ var h='<nav role="tablist">'+tb("stab","catalog","Order supplies",stab)+tb("stab","history","My orders",stab)+'</nav><main>';
+ if(stab==="history"){
+  var m=S.orders.filter(function(o){return o.store===store}).sort(function(a,b){return b.ts-a.ts});
+  h+=m.length?m.map(function(o){var t={pending:'<span class="tag">Submitted</span>',fulfilled:'<span class="tag done">Fulfilled</span>',cancelled:'<span class="tag x">Cancelled</span>'}[o.status]||"";
+   return'<div class="card order"><b>PO-'+String(o.ts).slice(-6)+'</b> '+t+'<br><small>Deliver '+esc(o.date)+'</small><ul>'+o.lines.map(function(l){return'<li>'+esc(l.name)+' × '+l.n+'</li>'}).join("")+'</ul>'+(o.note?'<small>Note: '+esc(o.note)+'</small>':'')+'</div>'}).join(""):'<p class="empty">No orders yet for this store. Place your first order from Order supplies.</p>';
+ }else{
+  h+='<div class="tools"><input id="q" type="search" placeholder="Search supplies" aria-label="Search supplies" value="'+esc(q)+'"><select id="cat" aria-label="Category">'+cats().map(function(c){return'<option'+(c===cat?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></div><div class="grid">';
+  var f=S.stock.filter(function(i){return(cat==="All"||i.cat===cat)&&i.name.toLowerCase().indexOf(q.toLowerCase())>-1});
+  f.forEach(function(i){var s=stat(i),n=qty[i.id]||1;h+='<div class="item"><h3>'+esc(i.name)+'</h3><small>'+esc(i.cat)+' · '+esc(i.unit)+'</small><div class="stock '+s[1]+'">'+s[0]+'</div><div class="row"><div class="qty"><button data-a="minus" data-id="'+i.id+'" aria-label="Fewer">−</button><span>'+n+'</span><button data-a="plus" data-id="'+i.id+'" aria-label="More">+</button></div><button class="add" data-a="add" data-id="'+i.id+'"'+(avail(i)<=0?" disabled":"")+'>Add to cart</button></div></div>'});
+  h+='</div>'+(f.length?'':'<p class="empty">'+(S.stock.length?'No supplies match. Try a different search or category.':'No supplies listed yet. The admin is still setting up the catalog.')+'</p>');
+ }
+ h+='</main>';
+ if(cartOpen){var ids=Object.keys(cart);h+='<aside aria-label="Cart"><h2>Your order</h2>'+(ids.length?ids.map(function(k){return'<div class="line"><span>'+esc((item(k)||{}).name)+' × '+cart[k]+'</span><button class="link" data-a="rm" data-id="'+k+'">Remove</button></div>'}).join(""):'<p class="empty">Your cart is empty. Add supplies to start an order.</p>')+'<label>Delivery date<input type="date" id="date" min="'+date+'" value="'+date+'"></label><label>Note for the warehouse<input id="note" placeholder="Optional" value="'+esc(note)+'"></label><button class="add" data-a="place">Place order</button><button class="link" data-a="cart">Keep shopping</button></aside>'}
+ return h}
+function admin(){
+ if(!authed)return'<div class="card login"><span class="av" style="margin:auto">'+esc((P.name||"A").charAt(0))+'</span><h2 style="margin:0">Admin login</h2><input id="pw" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password"><button class="btn" data-a="login">Log in</button><div class="err" role="alert">'+esc(msg)+'</div></div>';
+ var def=!P.pwHash||P.pwHash===H0;
+ var h=(def?'<div class="note">You’re still using the starting password. Change it in Profile.</div>':'');
+ var pend=S.orders.filter(function(o){return o.status==="pending"}).length;
+ h='<nav role="tablist">'+tb("tab","stock","Stock",tab)+tb("tab","orders","Orders"+(pend?" ("+pend+")":""),tab)+tb("tab","profile","Profile",tab)+'</nav><main>'+h;
+ if(tab==="stock"){
+  h+='<div class="wrap"><table><thead><tr><th>Item</th><th>Category</th><th>Unit</th><th>On hand</th><th>Reserved</th><th>Low at</th><th></th></tr></thead><tbody>'+S.stock.map(function(i){return'<tr><td>'+esc(i.name)+'</td><td>'+esc(i.cat)+'</td><td>'+esc(i.unit)+'</td><td><input type="number" min="0" data-f="qty" data-id="'+i.id+'" value="'+(i.qty||0)+'" aria-label="On hand"></td><td>'+reserved(i.id)+'</td><td><input type="number" min="0" data-f="low" data-id="'+i.id+'" value="'+(i.low||0)+'" aria-label="Low stock level"></td><td><button class="danger" data-a="del" data-id="'+i.id+'">Delete</button></td></tr>'}).join("")+'</tbody></table></div>';
+  if(!S.stock.length)h+='<p class="empty">No items yet. Add your first supply below, or <button class="link" data-a="sample">load sample items</button>.</p>';
+  h+='<div class="form"><input id="ni-name" placeholder="Item name" aria-label="Item name"><select id="ni-cat" aria-label="Category">'+CATS.map(function(c){return'<option>'+c+'</option>'}).join("")+'</select><input id="ni-unit" placeholder="Unit (e.g. box)" aria-label="Unit"><input id="ni-qty" type="number" min="0" placeholder="On hand" aria-label="On hand"><input id="ni-low" type="number" min="0" placeholder="Low at" aria-label="Low at"><button class="add" data-a="addItem">Add item</button></div>';
+ }else if(tab==="orders"){
+  var o=S.orders.slice().sort(function(a,b){return b.ts-a.ts});
+  h+=o.length?o.map(function(x){var t={pending:'<span class="tag">Pending</span>',fulfilled:'<span class="tag done">Fulfilled</span>',cancelled:'<span class="tag x">Cancelled</span>'}[x.status]||"";
+   return'<div class="card order"><b>PO-'+String(x.ts).slice(-6)+'</b> '+t+' <span class="mute">'+esc(x.store)+' · deliver '+esc(x.date)+'</span><ul>'+x.lines.map(function(l){return'<li>'+esc(l.name)+' × '+l.n+'</li>'}).join("")+'</ul>'+(x.note?'<small>Note: '+esc(x.note)+'</small><br>':'')+(x.status==="pending"?'<div class="form"><button class="add" data-a="fulfil" data-id="'+x.id+'">Mark fulfilled</button><button class="danger" data-a="cancel" data-id="'+x.id+'">Cancel order</button></div>':'')+'</div>'}).join(""):'<p class="empty">No orders yet. Orders from stores will appear here.</p>';
+ }else{
+  h+='<div class="prof card">'+av()+'<label>Profile picture<br><input type="file" id="photo" accept="image/*"></label><label>Display name<br><input id="pname" value="'+esc(P.name)+'"></label><button class="add" data-a="saveName">Save name</button><hr style="width:100%;border:0;border-top:1px solid var(--line)"><label>New password<br><input type="password" id="np1" autocomplete="new-password"></label><label>Repeat new password<br><input type="password" id="np2" autocomplete="new-password"></label><button class="add" data-a="savePw">Update password</button><div class="err" role="alert">'+esc(msg)+'</div></div>';
+ }
+ return h+'</main>'}
+function render(){
+ var ae=document.activeElement,id=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("app").innerHTML=hdr()+(local?'<div class="note" style="margin:12px 20px">Demo mode: data is saved only in this browser. Open the published link signed in to your Claude account to share stock between admin and stores.</div>':'')+(view==="admin"?admin():shop());
+ if(id&&$(id)&&(id==="q"||id==="note"||id==="pw")){$(id).focus();try{$(id).setSelectionRange(pos,pos)}catch(e){}}}
+/* actions */
+var act={
+ stab:function(id){stab=id;render()},tab:function(id){tab=id;msg="";render()},cart:function(){cartOpen=!cartOpen;render()},
+ plus:function(id){qty[id]=Math.min((qty[id]||1)+1,avail(item(id)));render()},
+ minus:function(id){qty[id]=Math.max((qty[id]||1)-1,1);render()},
+ add:function(id){var i=item(id),n=(cart[id]||0)+(qty[id]||1);if(n>avail(i)){toast("Only "+avail(i)+" available");n=avail(i)}cart[id]=n;qty[id]=1;render();toast("Added "+i.name)},
+ rm:function(id){delete cart[id];render()},
+ place:function(){var ids=Object.keys(cart);if(!ids.length){toast("Add at least one supply first");return}
+  for(var k=0;k<ids.length;k++){if(!item(ids[k])||cart[ids[k]]>avail(item(ids[k]))){toast("Stock changed. Remove items that are no longer available.");return}}
+  guard(async function(){await addOrder({store:store,date:date,note:note,ts:Date.now(),status:"pending",lines:ids.map(function(k){return{id:k,name:item(k).name,n:cart[k]}})});cart={};note="";cartOpen=false;stab="history";render();toast("Order placed")},"Couldn’t place the order. Make sure you’re signed in.")},
+ logout:function(){authed=false;msg="";render()},
+ login:async function(){var h=await sha($("pw").value);
+  if(db){try{var s=await db.doc("admin/profile").get();if(s.exists){var d=s.data();P.name=d.name||"Admin";P.photo=d.photo||"";P.pwHash=d.pwHash||null}}catch(e){msg="Admin access is limited to the page owner and editors. Open this page signed in to your Claude account.";render();return}}
+  if(h===(P.pwHash||H0)){authed=true;msg=""}else msg="Wrong password. Try again.";render()},
+ addItem:function(){var n=$("ni-name").value.trim();if(!n){toast("Enter an item name");return}
+  guard(function(){return putStock({name:n,cat:$("ni-cat").value,unit:$("ni-unit").value.trim()||"each",qty:Math.max(0,parseInt($("ni-qty").value)||0),low:Math.max(0,parseInt($("ni-low").value)||0)})}).then(function(){toast("Item added")})},
+ del:function(id){guard(function(){return delStock(id)})},
+ sample:function(){guard(async function(){for(var k=0;k<SAMPLE.length;k++){var s=SAMPLE[k];await putStock({name:s[0],cat:s[1],unit:s[2],qty:s[3],low:s[4]})}})},
+ fulfil:function(id){guard(async function(){var o=S.orders.find(function(x){return x.id===id});
+  for(var k=0;k<o.lines.length;k++){var i=item(o.lines[k].id);if(i)await putStock({id:i.id,name:i.name,cat:i.cat,unit:i.unit,low:i.low,qty:Math.max(0,(i.qty||0)-o.lines[k].n)})}
+  await setOrder(id,{status:"fulfilled"});toast("Order fulfilled and stock updated")})},
+ cancel:function(id){guard(function(){return setOrder(id,{status:"cancelled"})})},
+ saveName:function(){P.name=$("pname").value.trim()||"Admin";guard(saveProfile).then(function(){render();toast("Name saved")})},
+ savePw:async function(){var a=$("np1").value,b=$("np2").value;
+  if(a.length<4){msg="Use at least 4 characters.";render();return}if(a!==b){msg="The two passwords don’t match.";render();return}
+  P.pwHash=await sha(a);msg="";guard(saveProfile).then(function(){render();toast("Password updated")})}
+};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset.id)});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="pw")act.login()});
+document.addEventListener("input",function(e){var t=e.target;if(t.id==="q"){q=t.value;render()}else if(t.id==="note")note=t.value;else if(t.id==="date")date=t.value});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.id==="store"){store=t.value;cart={};render()}else if(t.id==="cat"){cat=t.value;render()}
+ else if(t.dataset.f){var i=item(t.dataset.id);if(i){var o=Object.assign({},i);o[t.dataset.f]=Math.max(0,parseInt(t.value)||0);guard(function(){return putStock(o)}).then(function(){toast("Saved")})}}
+ else if(t.id==="photo"&&t.files[0]){var im=new Image(),u=URL.createObjectURL(t.files[0]);im.onload=function(){var c=document.createElement("canvas");c.width=c.height=160;var s=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,160,160);P.photo=c.toDataURL("image/jpeg",.82);URL.revokeObjectURL(u);guard(saveProfile).then(function(){render();toast("Profile picture saved")})};im.src=u}});
+window.addEventListener("hashchange",function(){view=location.hash==="#admin"?"admin":"shop";msg="";render()});
+render();
+(async function(){
+ try{H0=await sha("1234")}catch(e){}
+ try{if(window.claude)db=await claude.use("db")}catch(e){}
+ if(!db){local=true;try{var d=JSON.parse(localStorage.getItem("fs")||"null");if(d){S=d.s||S;P=d.p||P}}catch(e){}render();return}
+ var fail=function(){};
+ db.collection("stock").onSnapshot(function(s){S.stock=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});render()},fail);
+ db.collection("orders").onSnapshot(function(s){S.orders=s.docs.map(function(d){var o=d.data();o.id=d.id;return o});render()},fail);
+})();
+</script>
+</body>
+</html>
